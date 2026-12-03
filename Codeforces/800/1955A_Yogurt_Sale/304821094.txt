@@ -1,0 +1,11 @@
+t = int(input())  # Number of test cases
+for _ in range(t):
+    n, a, b = map(int, input().split())  # n, a, b for each test case
+    
+    # If the promotion is not cheaper than buying two individual yogurts, buy all individually
+    if b >= 2 * a:
+        print(n * a)
+    else:
+        # Calculate the cost: buy as many pairs as possible, then the remaining ones individually
+        cost = (n // 2) * b + (n % 2) * a
+        print(cost)
